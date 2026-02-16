@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEXAWARE - CMIS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-container" class="auth-box">
+        <header>
+            <h1>HEXAWARE</h1>
+            <p>CMIS Portal</p>
+        </header>
+        
+        <section id="login-section">
+            <input type="email" id="login-email" placeholder="Email Address">
+            <input type="password" id="login-password" placeholder="Password">
+            <button onclick="handleLogin()" class="primary-btn">Login</button>
+            <p>New User? <a href="#" onclick="toggleAuth(true)">Create Account</a></p>
+        </section>
+
+        <section id="register-section" class="hidden">
+            <input type="email" id="reg-email" placeholder="Email Address">
+            <input type="password" id="reg-pass" placeholder="Password">
+            <input type="password" id="reg-confirm" placeholder="Confirm Password">
+            <button onclick="handleRegister()" class="primary-btn">Register</button>
+            <p><a href="#" onclick="toggleAuth(false)">Back to Login</a></p>
+        </section>
+    </div>
+
+    <div id="main-dashboard" class="dashboard-wrapper hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h3>CMIS</h3></div>
+            <nav class="vertical-tabs">
+                <button id="btn-marks" onclick="switchTab('marks')">Student Marks</button>
+                <button id="btn-courses" onclick="switchTab('courses')">Course Details</button>
+                <button id="btn-fees" onclick="switchTab('fees')">Fee Details</button>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <section id="marks-tab" class="tab-content">
+                <h2>Student Marks Search</h2>
+                <div class="search-group">
+                    <input type="text" id="student-search" placeholder="Enter Student ID">
+                    <button onclick="searchMarks()" class="primary-btn">Search</button>
+                </div>
+                <div id="marks-data" class="result-box"></div>
+            </section>
+
+            <section id="courses-tab" class="tab-content hidden">
+                <h2>Course Particulars</h2>
+                <div id="course-list"></div>
+            </section>
+
+            <section id="fees-tab" class="tab-content hidden">
+                <h2>Fee Status</h2>
+                <div id="fee-info"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+</body>
+</html>
